@@ -4,6 +4,17 @@
 
 API REST de gestão de pedidos em Java com Spring Boot. Projeto pessoal para estudar Spring, JPA e teste de software, com regras de negócio de verdade em vez de só CRUD.
 
+## API no ar
+
+https://sistema-pedidos-api-svjo.onrender.com
+
+Docker no Render (plano gratuito, região Virginia). Como o plano é gratuito, o serviço dorme depois de 15 minutos sem uso: a primeira chamada leva cerca de 1 minuto pra acordar, depois responde normal.
+
+```bash
+# acorda o serviço e lista os produtos
+curl https://sistema-pedidos-api-svjo.onrender.com/api/produtos
+```
+
 ## Stack
 
 - Java 17
