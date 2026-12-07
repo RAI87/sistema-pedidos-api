@@ -1,5 +1,7 @@
 # sistema-pedidos-api
 
+[![CI](https://github.com/RAI87/sistema-pedidos-api/actions/workflows/ci.yml/badge.svg)](https://github.com/RAI87/sistema-pedidos-api/actions/workflows/ci.yml)
+
 API REST de gestão de pedidos em Java com Spring Boot. Projeto pessoal para estudar Spring, JPA e teste de software, com regras de negócio de verdade em vez de só CRUD.
 
 ## Stack
@@ -9,6 +11,8 @@ API REST de gestão de pedidos em Java com Spring Boot. Projeto pessoal para est
 - H2 (banco em arquivo, roda sem instalar nada)
 - Maven
 - JUnit 5 + Mockito + MockMvc
+- Docker (imagem multi-estágio)
+- GitHub Actions rodando os testes a cada push
 
 ## Como rodar
 
@@ -33,6 +37,15 @@ Também dá pra gerar o jar e rodar direto:
 mvn package -DskipTests
 java -jar target/sistema-pedidos-api-1.0.0.jar
 ```
+
+Ou com Docker:
+
+```bash
+docker build -t sistema-pedidos-api .
+docker run -p 8080:8080 sistema-pedidos-api
+```
+
+Com Docker o banco H2 fica dentro do container, então os dados são perdidos quando o container é removido. Fora do Docker o arquivo `./data/pedidos` persiste.
 
 ## Endpoints
 
@@ -110,6 +123,8 @@ graph TD
 ```bash
 mvn test
 ```
+
+A cada push o GitHub Actions roda essa mesma suíte no Ubuntu e ainda faz o build da imagem do Docker, então o verde do badge lá em cima significa que tá tudo passando.
 
 ```
 Tests run: 10, Failures: 0, Errors: 0, Skipped: 0 -- in com.raimu.pedidos.controller.PedidoApiTest
