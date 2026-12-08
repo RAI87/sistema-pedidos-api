@@ -15,10 +15,22 @@ Docker no Render (plano gratuito, região Virginia). Como o plano é gratuito, o
 curl https://sistema-pedidos-api-svjo.onrender.com/api/produtos
 ```
 
+## Documentação
+
+A documentação fica no ar junto com a API:
+
+- **Swagger UI:** https://sistema-pedidos-api-svjo.onrender.com/swagger-ui.html
+- **OpenAPI (JSON):** https://sistema-pedidos-api-svjo.onrender.com/v3/api-docs
+
+No Swagger dá pra ver todos os endpoints, os bodies de entrada e as respostas, e testar direto no navegador com o botão "Try it out". As descrições estão nas anotações `@Tag` e `@Operation` dos controllers.
+
+Localmente a mesma documentação sobe em `http://localhost:8080/swagger-ui.html`.
+
 ## Stack
 
 - Java 17
 - Spring Boot 3.5 (Web, Data JPA, Validation)
+- springdoc-openapi (Swagger UI + OpenAPI 3)
 - H2 (banco em arquivo, roda sem instalar nada)
 - Maven
 - JUnit 5 + Mockito + MockMvc
@@ -139,19 +151,23 @@ A cada push o GitHub Actions roda essa mesma suíte no Ubuntu e ainda faz o buil
 
 ```
 Tests run: 10, Failures: 0, Errors: 0, Skipped: 0 -- in com.raimu.pedidos.controller.PedidoApiTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0 -- in com.raimu.pedidos.controller.RaizApiTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0 -- in com.raimu.pedidos.controller.SwaggerApiTest
 Tests run: 3, Failures: 0, Errors: 0, Skipped: 0 -- in com.raimu.pedidos.service.ClienteServiceTest
 Tests run: 9, Failures: 0, Errors: 0, Skipped: 0 -- in com.raimu.pedidos.service.PedidoServiceTest
 Tests run: 6, Failures: 0, Errors: 0, Skipped: 0 -- in com.raimu.pedidos.util.CpfTest
-Tests run: 28, Failures: 0, Errors: 0, Skipped: 0
+Tests run: 34, Failures: 0, Errors: 0, Skipped: 0
 BUILD SUCCESS
 ```
 
-São 28 testes em 4 classes:
+São 34 testes em 6 classes:
 
 - `CpfTest`: dígito verificador com e sem máscara, dígito errado, CPF repetido, tamanho errado.
 - `ClienteServiceTest`: cria cliente válido, rejeita CPF inválido, bloqueia e-mail repetido (Mockito puro, sem subir o Spring).
 - `PedidoServiceTest`: baixa de estoque, estoque insuficiente, produto inexistente, desconto de 10%, transição de status, cancelamento devolvendo estoque.
 - `PedidoApiTest`: teste de integração subindo a aplicação inteira com MockMvc e H2 em memória. Cobrem o fluxo completo (criar → pagar → enviar → entregar), cancelamento devolvendo estoque, 409 sem estoque, 400 com detalhe dos campos, 404, transição inválida e filtro por status.
+- `RaizApiTest`: raiz da API respondendo com nome, versão e lista de endpoints.
+- `SwaggerApiTest`: garante que o `/v3/api-docs` abre com título e versão certos, que os endpoints dos três grupos estão documentados e que o `/swagger-ui.html` redireciona.
 
 ## Próximos passos
 
