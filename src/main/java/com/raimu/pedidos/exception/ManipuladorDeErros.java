@@ -26,6 +26,12 @@ public class ManipuladorDeErros {
                 .body(new ErroResposta(excecao.getMessage(), null));
     }
 
+    @ExceptionHandler(NaoAutorizadoException.class)
+    public ResponseEntity<ErroResposta> naoAutorizado(NaoAutorizadoException excecao) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .body(new ErroResposta(excecao.getMessage(), null));
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErroResposta> camposInvalidos(MethodArgumentNotValidException excecao) {
         Map<String, String> campos = new HashMap<>();
